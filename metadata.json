@@ -1,0 +1,6 @@
+{
+  "name": "Claude Evolution: 3D AI Fan Platform",
+  "description": "An immersive, cinematic 3D showcase of Claude's achievements, milestones, and breakthroughs in artificial intelligence, featuring floating glassmorphism UI and interactive particles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

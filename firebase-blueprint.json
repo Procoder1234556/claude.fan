@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A community-published article about Claude or AI.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the article" },
+        "content": { "type": "string", "description": "Markdown content" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "authorName": { "type": "string", "description": "Display name of the author" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Approval status of the article" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "imageUrl": { "type": "string", "description": "Optional cover image URL" }
+      },
+      "required": ["title", "content", "authorId", "authorName", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A short social-style post from the community.",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Post content" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "authorName": { "type": "string", "description": "Display name of the author" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Approval status of the post" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["content", "authorId", "authorName", "createdAt", "status"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "A YouTube video showcasing Claude achievements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Video title" },
+        "youtubeUrl": { "type": "string", "description": "The full YouTube URL" },
+        "addedBy": { "type": "string", "description": "UID of the user who added it" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "Approval status of the video" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "youtubeUrl", "addedBy", "createdAt", "status"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Extended user profile details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "twitter": { "type": "string" },
+        "github": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "An image in the Claude Ecosystem gallery.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "alt": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "createdAt"]
+    }
+  },
+  "firestore": {
+    "articles": {
+      "schema": "Article",
+      "description": "Collection of articles written by users."
+    },
+    "posts": {
+      "schema": "Post",
+      "description": "Collection of short posts from the community."
+    },
+    "videos": {
+      "schema": "Video",
+      "description": "Collection of featured videos."
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "Collection of user profile details."
+    },
+    "gallery": {
+      "schema": "GalleryImage",
+      "description": "Collection of gallery images."
+    }
+  }
+}
